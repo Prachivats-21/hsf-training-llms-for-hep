@@ -7,6 +7,7 @@
 
 [![pre-commit.ci status](https://results.pre-commit.ci/badge/github/hsf-training/hsf-training-llms-for-hep/main.svg)](https://results.pre-commit.ci/latest/github/hsf-training/hsf-training-llms-for-hep/main)
 [![deploy-book](https://github.com/hsf-training/hsf-training-llms-for-hep/actions/workflows/deploy.yml/badge.svg)](https://github.com/hsf-training/hsf-training-llms-for-hep/actions/workflows/deploy.yml)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24691645.svg)](https://doi.org/10.5281/zenodo.24691645)
 
 # Large Language Models for HEP and Nuclear Physics
 
