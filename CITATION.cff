@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+message: "If you use this lesson, please cite it as below."
+type: software
+title: "Large Language Models for HEP and Nuclear Physics"
+abstract: "A training lesson introducing Large Language Models (LLMs) and their application to software development in high-energy and nuclear physics. Part of the HSF training curriculum."
+authors:
+  - family-names: "Bajpai"
+    given-names: "Aashirvad"
+  - family-names: "Campagna"
+    given-names: "Quinn"
+    orcid: "https://orcid.org/0000-0002-3109-2046"
+  - family-names: "Didukh"
+    given-names: "Leonid"
+    orcid: "https://orcid.org/0000-0003-4900-5227"
+  - family-names: "Hernández Villanueva"
+    given-names: "Michel"
+    orcid: "https://orcid.org/0000-0002-6322-5587"
+  - family-names: "Rodriguez-Ramos"
+    given-names: "Iliomar"
+    orcid: "https://orcid.org/0000-0002-3764-1798"
+  - family-names: "Singh"
+    given-names: "Karan"
+    orcid: "https://orcid.org/0009-0000-0920-2379"
+repository-code: "https://github.com/hsf-training/hsf-training-llms-for-hep"
+url: "https://hsf-training.github.io/hsf-training-llms-for-hep/"
+keywords:
+  - large language models
+  - LLM
+  - AI-assisted coding
+  - prompt engineering
+  - training
+  - tutorial
+  - high-energy physics
+  - nuclear physics
+license: "CC-BY-4.0"
