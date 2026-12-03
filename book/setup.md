@@ -16,7 +16,7 @@ instead.
 You do **not** need to install everything before starting:
 
 - **Early chapters (*Introduction*, *Prompt Engineering*, and *LLM output validation*):** Can be followed with a web browser and a browser-based AI chat assistant—no local Python packages required.
-- **Local Python exercises:** Require **Python 3.11 or newer** (64-bit; **Python 3.11–3.14** is recommended for reliable pre-built wheels) and an isolated virtual environment.
+- **Local Python exercises:** Require **Python 3.11 or newer** and an isolated virtual environment is strongly recommended.
 - **Toolkit chapters:** Require **Git** (`git`), a Unix-style terminal (`bash` or `zsh`), the Toolkit Python packages, and a terminal-based coding agent.
 - **Windows users:** For the Toolkit material, we recommend **WSL2 (Ubuntu)** so that shell commands, virtual environments, and terminal coding agents work identically to macOS and Linux. Native PowerShell or Git Bash also work for Python steps, with minor differences noted in troubleshooting.
 
@@ -24,7 +24,7 @@ You do **not** need JupyterLab, Jupyter Book, or Node.js to follow the course as
 
 ## Set up a Python environment
 
-Use a virtual environment so the course packages stay isolated from your system Python.
+An isolated virtual environment is strongly recommended so the course packages stay separate from your system Python. You can use `venv` + `pip` or Conda.
 
 ### Option A: `venv` + `pip` (default)
 
@@ -81,41 +81,13 @@ After installing, launch `opencode` inside a project directory and use `/connect
 Do not paste secrets or API keys into prompts, and never commit them to Git or tracked repository files (`opencode.json`, `AGENTS.md`, or notes files). Avoid giving an agent unnecessary access to SSH credential files or grid proxy credentials (`x509up_*`), and never print, log, or include secrets in generated or tracked files.
 :::
 
-## Quick AI-assisted workflow example
+## Verify OpenCode connectivity
 
-Once your Toolkit Python environment is active, you can use an AI assistant to generate a small check script, run it locally, and verify the output before moving on to the full `toy-dimuon` repository in the [AGENTS.md chapter](toolkit/01-agents-md.md).
+After connecting OpenCode to a model/provider, send a simple prompt:
 
-**Example prompt:**
+> Say hello in one sentence.
 
-> Write a small Python script `check_events.py` using `awkward` that creates a jagged array of muon `pt` values in GeV for two events (`[[25.0, 40.0], [15.0]]`), computes the per-event sum of muon transverse momentum (`muon_pt_sum`), and prints the result.
-
-**Generated code (`check_events.py`):**
-
-```python
-import awkward as ak
-
-muon_pt = ak.Array([[25.0, 40.0], [15.0]])
-muon_pt_sum = ak.sum(muon_pt, axis=1)
-print("Per-event muon pT sums [GeV]:", muon_pt_sum)
-```
-
-**Run it:**
-
-```bash
-python check_events.py
-```
-
-**Expected output:**
-
-```text
-Per-event muon pT sums [GeV]: [65, 15]
-```
-
-**Verify the logic:** Check by hand that the per-event sum of muon transverse momentum (not hadronic $H_T$) is `25.0 + 40.0 = 65.0` for Event 0 and `15.0` for Event 1 (rather than collapsing both events to `80.0` via a missing `axis=1`), or run a one-line check:
-
-```bash
-python -c "import awkward as ak; assert ak.sum(ak.Array([[25.0, 40.0], [15.0]]), axis=1).tolist() == [65.0, 15.0]"
-```
+If you receive a response, OpenCode is communicating with the configured model/provider. The later Toolkit chapters will cover more involved coding-agent workflows.
 
 ## Verify your setup
 
